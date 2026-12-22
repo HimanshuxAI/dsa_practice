@@ -128,7 +128,6 @@ def binary_search_iterative(a,v):
             left=mid+1
         
 
-print(binary_search_iterative([1,2,3,4,5,6],4))
 
 def binary_search_recursive(a,target,l=0,r=None):
     if r is None:
@@ -146,4 +145,39 @@ def binary_search_recursive(a,target,l=0,r=None):
         return binary_search_recursive(a,target,mid+1,r)
 
     
-print(binary_search_recursive([1,2,3,4,5,6],4))
+
+
+def two_sum_m1(S,x):
+    for i in range(len(S)):
+        for j in range(i+1,len(S)):
+            if S[i]+S[j]==x:
+                return i,j
+
+
+
+
+def two_sum_m2(S,x):
+    coll=[] 
+    for i in S:
+        rest=x-i
+        coll.append(rest)
+        if rest in S:
+            return i,rest
+
+
+def two_sum_m3(S,x):
+    indexed=sorted((num,i) for i, num in enumerate(S))
+    left=0 
+    right=len(indexed)-1
+    while left<right:
+        sum=indexed[left][0]+indexed[right][0]
+        if sum==x:
+            return [indexed[left][1], indexed[right][1]]
+        elif sum<x:
+            left+=1
+        else:
+            right+=1
+    return []
+
+
+print(two_sum_m3([1,2,3,4,5,6],9))
