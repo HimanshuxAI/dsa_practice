@@ -22,5 +22,9 @@ def insertion_sort_nonincre(a):
         a[j+1]=key
     return a
 
-print(insertion_sort(a))
-print(insertion_sort_nonincre(a))
+
+def linear_search(a,v):
+    for i in range(len(a)):
+        if a[i]==v:
+            return i
+    return None
