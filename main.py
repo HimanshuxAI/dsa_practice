@@ -129,3 +129,21 @@ def binary_search_iterative(a,v):
         
 
 print(binary_search_iterative([1,2,3,4,5,6],4))
+
+def binary_search_recursive(a,target,l=0,r=None):
+    if r is None:
+        r=len(a)-1
+    if l>r:
+        return None
+
+    mid = (l+r)//2
+
+    if a[mid]==target:
+        return mid
+    elif a[mid]>target:
+        return binary_search_recursive(a,target,l,mid-1)
+    elif a[mid]<target:
+        return binary_search_recursive(a,target,mid+1,r)
+
+    
+print(binary_search_recursive([1,2,3,4,5,6],4))
