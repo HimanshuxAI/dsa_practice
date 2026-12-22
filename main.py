@@ -112,7 +112,20 @@ def merge_sort_without_sentinels(a,p,r):
             a[k]=right[j]
             j+=1
             k+=1
-    
-
     return a
 
+
+def binary_search_iterative(a,v):
+    left=0
+    right=len(a)-1
+    while left<=right:
+        mid=(left+right)//2
+        if a[mid]==v:
+            return mid
+        elif a[mid]>v:
+            right=mid-1
+        elif a[mid]<v:
+            left=mid+1
+        
+
+print(binary_search_iterative([1,2,3,4,5,6],4))
