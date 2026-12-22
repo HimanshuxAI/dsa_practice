@@ -180,4 +180,3 @@ def two_sum_m3(S,x):
     return []
 
 
-print(two_sum_m3([1,2,3,4,5,6],9))
