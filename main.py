@@ -77,4 +77,42 @@ def merge_sort(a,p,r):
         merge_sort(a,q+1,r)
         merge(a,p,q,r)
     return a
-print(merge_sort([5,2,4,6,1,3],0,5))
+
+
+
+
+
+def merge_sort_without_sentinels(a,p,r):
+    if p>=r:
+        return a
+    q=(p+r)//2
+
+    merge_sort_without_sentinels(a,p,q)
+    merge_sort_without_sentinels(a,q+1,r)
+    
+    left=a[p:q+1]
+    right=a[q+1:r+1]
+    
+
+    i=j=0
+    k=p
+    while i<len(left) and j<len(right):
+        if left[i]<right[j]:
+            a[k]=left[i]
+            i+=1
+        else:
+            a[k]=right[j]
+            j+=1
+        k+=1
+    while i<len(left):
+        a[k]=left[i]
+        i+=1
+        k+=1
+    while j<len(right):
+            a[k]=right[j]
+            j+=1
+            k+=1
+    
+
+    return a
+
