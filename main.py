@@ -28,3 +28,20 @@ def linear_search(a,v):
         if a[i]==v:
             return i
     return None
+
+
+def two_n_bit_binary_int(a,b):
+    n=len(a)
+    c=[]
+    carry=0
+    for i,j in zip(reversed(a),reversed(b)):
+        total_sum=i+j+carry
+        carry=total_sum//2
+        sum=total_sum%2
+        c.append(sum)        
+    c.append(carry)
+
+    print(list(reversed(c)))        
+
+
+two_n_bit_binary_int([1,0,0,1],[1,1,1,1])
