@@ -1,10 +1,17 @@
 #198
 def house_robber(nums):
-    prev1=0
-    prev2=0
+    rob=0
+    skip=0
+
     for num in nums:
-        sum=max(prev1,prev2+num)
-        prev2=prev1
-        prev1=sum 
-    return prev1
+        loot=max(rob,skip+num)
+        skip=rob
+        rob=loot
+
+    return rob
+
+
+print(house_robber([2,1,1,2]))
+
+
 
