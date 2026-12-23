@@ -184,4 +184,10 @@ def two_sum_m3(S,x):
 def climb(n):
     if n<=2: return n 
     return climb(n-1)+climb(n-2)
-print(5)
+
+def climb_m1(n,rec={1:1,2:2}):
+    if n not in rec:
+        rec[n]=climb_m1(n-1,rec)+climb_m1(n-2,rec)
+    return rec[n]
+print(climb_m1(5))
+
