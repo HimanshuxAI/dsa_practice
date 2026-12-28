@@ -213,7 +213,6 @@ def bubble_sort(a):
                 a[j],a[j-1]=a[j-1],a[j]
     return a
 
-print(bubble_sort([2,4,1,3]))
 
 
 
@@ -225,5 +224,48 @@ def hornersrule(a,x):
     return y
 
 
-a=[1,2,1]
-print(hornersrule(a,2))
+
+
+def inversions(a,p,r):
+    if p>=r:
+        return 0
+    inversion_count=0   
+    q = (p+r)//2
+    inversion_count+=inversions(a,p,q)
+    inversion_count+=inversions(a,q+1,r)
+
+    left=a[p:q+1]
+    right=a[q+1:r+1]
+
+    n1=len(left)
+    n2=len(right)
+
+    i=j=0
+    k=p
+    while i<n1 and j<n2:
+        if left[i]<=right[j]:
+            a[k]=left[i]
+            i+=1
+        else:
+            a[k]=right[j]
+            j+=1
+            inversion_count+=n1-i
+        k+=1
+    while i < n1 :
+        a[k]=left[i]
+        i+=1
+        k+=1
+    while j < n2:
+        a[k]=right[j]
+        j+=1
+        k+=1
+    return inversion_count
+
+    
+
+
+
+arr = [2, 4, 1, 3, 5]
+total_inversions = inversions(arr, 0, len(arr) - 1)
+print("Sorted array:", arr)
+print("Inversions:", total_inversions)
