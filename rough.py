@@ -79,3 +79,16 @@ def bubble_sort(a):
     return a
 
 print(bubble_sort([2,4,1,3]))
+
+
+
+
+def hornersrule(a,x):
+    y=0
+    for i in a:
+        y=y*x+i
+    return y
+
+
+a=[1,2,1]
+print(hornersrule(a,2))
