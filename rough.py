@@ -36,18 +36,22 @@ def merge_sort(A,p,r):
 
 
 def binarysearch(a,v):
-    if len(a)<=1:
-        return a
-    mid = len(a)//2
+    lo, hi = 0, len(a) - 1
+    if lo>hi:
+        return -1
+    mid =(lo+hi)//2
     for i in range(len(a)):
         if a[mid]==v:
             return mid
         elif a[mid]>v:
-            return binarysearch(a[:mid])
-        elif a[mid]<v:
-            return binarysearch(a[mid+1:])
+            return binarysearch(a[:mid],v)
         else:
-            return "not found"
+            result = binarysearch(a[mid+1:], v)
+            if result == -1:
+               return -1
+            return mid + 1 + result
+print(binarysearch([1,2,3,4,5,6],4))
+
 
 def binarysearchh(a,v):
     if len(a)<=1:
@@ -78,7 +82,6 @@ def bubble_sort(a):
                 a[j],a[j-1]=a[j-1],a[j]
     return a
 
-print(bubble_sort([2,4,1,3]))
 
 
 
@@ -91,4 +94,3 @@ def hornersrule(a,x):
 
 
 a=[1,2,1]
-print(hornersrule(a,2))
