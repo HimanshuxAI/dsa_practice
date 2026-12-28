@@ -202,3 +202,28 @@ def climb_m2(n):
     return dp[n]
 
 
+
+
+
+
+def bubble_sort(a):
+    for i in range(len(a)-1-1):
+        for j in range(len(a)-1,i,-1):
+            if a[j]<a[j-1]:
+                a[j],a[j-1]=a[j-1],a[j]
+    return a
+
+print(bubble_sort([2,4,1,3]))
+
+
+
+
+def hornersrule(a,x):
+    y=0
+    for i in a:
+        y=y*x+i
+    return y
+
+
+a=[1,2,1]
+print(hornersrule(a,2))
