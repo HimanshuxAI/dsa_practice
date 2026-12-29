@@ -35,39 +35,22 @@ def merge_sort(A,p,r):
 
 
 
-def binarysearch(a,v):
-    lo, hi = 0, len(a) - 1
+def binarysearch(a,v,lo=0,hi=None):
+    if hi is None:
+        hi=len(a)-1
+
     if lo>hi:
         return -1
     mid =(lo+hi)//2
-    for i in range(len(a)):
-        if a[mid]==v:
-            return mid
-        elif a[mid]>v:
-            return binarysearch(a[:mid],v)
-        else:
-            result = binarysearch(a[mid+1:], v)
-            if result == -1:
-               return -1
-            return mid + 1 + result
-print(binarysearch([1,2,3,4,5,6],4))
+    if a[mid]==v:
+        return mid
+    elif a[mid]>v:
+        return binarysearch(a,v,lo,mid-1)
+    else:
+        return binarysearch(a,v,mid+1,hi)
+    
 
 
-def binarysearchh(a,v):
-    if len(a)<=1:
-        return a
-    mid = len(a)//2
-    low =0 
-    high =len(a)-1
-    for i in range(len(a)):
-        if a[mid]==v:
-            return mid
-        elif a[mid]>v:
-            high =mid-1
-        elif a[mid]<v:
-            low=mid+1
-        else:
-            return "not found"
 
 
 
@@ -94,3 +77,36 @@ def hornersrule(a,x):
 
 
 a=[1,2,1]
+
+'''
+def binary_search(a,v,low=0,high=None):
+    if high is None:
+        high=len(a)-1
+    if low>high:
+        return -1
+    mid=(low+high)//2
+    
+    if a[mid]==v:
+        return mid
+    elif a[mid]>v:
+        return binary_search(a,v,low,mid-1)
+    else:
+        return binary_search(a,v,mid+1,high)
+
+
+print(binary_search([1,2,3,4,5,6],4))
+           '''
+
+def binary_search(a,v):
+    if not a:
+        return -1
+    mid = len(a)//2
+    if a[mid]==v:
+        return mid
+    elif a[mid]>v:
+        return binary_search(a[:mid],v)
+    else:
+        return binary_search(a[mid+1:],v)
+print(binary_search([1,2,3,4,5,6],4))
+
+           
