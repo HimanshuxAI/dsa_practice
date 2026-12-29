@@ -61,23 +61,23 @@ print(findMedianSortedArrays(nums1,nums2))
 
 
 
-#704 binary tree
-class Solution(object):
-    def search(self, nums, target):
-        def helper(lo, hi):
-            if lo > hi:
-                return -1
-                
-            mid = (lo + hi) // 2
-            
-            if nums[mid] == target:
-                return mid
-            elif nums[mid] > target:
-                return helper(lo, mid - 1)
-            else:
-                return helper(mid + 1, hi)
-                
-        return helper(0, len(nums) - 1)
+#704 binary tree)
+
+#logn
+def search(nums,target):
+    low,high=0,len(nums)-1
+    while low<=high:
+        mid=(low+high)//2
+        if nums[mid]==target:
+            return mid
+        elif nums[mid]>target:
+            high=mid-1
+        else:
+            low=mid+1
+    return -1
+
+
+
 
             
     
