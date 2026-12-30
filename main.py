@@ -189,7 +189,6 @@ def climb_m1(n,rec={1:1,2:2}):
     if n not in rec:
         rec[n]=climb_m1(n-1,rec)+climb_m1(n-2,rec)
     return rec[n]
-print(climb_m1(5))
 
 
 def climb_m2(n):
@@ -265,7 +264,46 @@ def inversions(a,p,r):
 
 
 
-arr = [2, 4, 1, 3, 5]
-total_inversions = inversions(arr, 0, len(arr) - 1)
-print("Sorted array:", arr)
-print("Inversions:", total_inversions)
+
+
+def find_max_crossing_subarray(a,low,mid,high):
+    left_sum=float('-inf')
+    sum=0
+    for i in range(mid,low-1,-1):
+        sum=sum+a[i]
+        if left_sum<sum:
+            left_sum=sum
+            max_left=i
+            
+    right_sum=float('-inf')
+    sum=0
+    for i in range(mid+1,high+1):
+        sum=sum+a[i]
+        if right_sum<sum:
+                right_sum=sum
+                max_right=i
+
+    return max_left,max_right,left_sum+right_sum
+
+    
+
+
+def find_maximum_subarray(a,low,high):
+    if low>=high:
+        return (low,high,a[low])
+    else:
+        mid=(low+high)//2
+        left_lo,left_hi,left_sum=find_maximum_subarray(a,low,mid)
+        right_lo,right_hi,right_sum=find_maximum_subarray(a,mid+1,high)
+        cross_lo,cross_hi,cross_sum=find_max_crossing_subarray(a,low,mid,high)
+
+        if left_sum>=right_sum and left_sum>=cross_sum:
+            return (left_lo,left_hi,left_sum)
+        elif right_sum>=left_sum and right_sum>=cross_sum:
+            return (right_lo,right_hi,right_sum)
+        else:
+            return (cross_lo,cross_hi,cross_sum)
+
+
+num=[13,-3,-25,20,-3,-16,-23,18,20,-7,12,-5,-22,15,-4,7]
+print(find_maximum_subarray(num,0,len(num)-1))
