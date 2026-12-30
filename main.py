@@ -307,3 +307,14 @@ def find_maximum_subarray(a,low,high):
 
 num=[13,-3,-25,20,-3,-16,-23,18,20,-7,12,-5,-22,15,-4,7]
 print(find_maximum_subarray(num,0,len(num)-1))
+
+
+def opt_max_subarray(nums):
+    current=nums[0]
+    sum=nums[0]
+    for i in nums[1:]:
+        current=max(i,current+i)
+        sum=max(current,sum)
+    return sum
+
+print(opt_max_subarray(num))
