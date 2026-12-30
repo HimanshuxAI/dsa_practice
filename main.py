@@ -305,9 +305,6 @@ def find_maximum_subarray(a,low,high):
             return (cross_lo,cross_hi,cross_sum)
 
 
-num=[13,-3,-25,20,-3,-16,-23,18,20,-7,12,-5,-22,15,-4,7]
-print(find_maximum_subarray(num,0,len(num)-1))
-
 
 def opt_max_subarray(nums):
     current=nums[0]
@@ -317,4 +314,44 @@ def opt_max_subarray(nums):
         sum=max(current,sum)
     return sum
 
-print(opt_max_subarray(num))
+'''
+
+import numpy as np
+
+a=np.array([
+    [1,2],
+    [3,4]
+])
+
+b=np.array([
+    [5,6],
+    [7,8]
+])'''
+
+
+def square_matrix_mult(a,b):
+    n=len(a)
+    p=len(a[0])
+    m=len(b[0])
+
+    assert p==len(b) , "incompatible"
+
+    c=[[0]*m for _ in range(n)]
+
+    for i in range(n):
+        for j in range(m):
+            s=0
+            for k in range(p):
+                s+=a[i][k]*b[k][j]
+            c[i][j]=s
+    return c
+
+A = [[1, 2, 3],   
+     [4, 5, 6]]
+
+B = [[7, 8],       
+     [9, 1],
+     [2, 3]]
+
+c=square_matrix_mult(A,B)
+print(c)
