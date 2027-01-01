@@ -346,12 +346,37 @@ def square_matrix_mult(a,b):
             c[i][j]=s
     return c
 
-A = [[1, 2, 3],   
-     [4, 5, 6]]
+A = [[1, 2],   
+     [4, 5]]
 
 B = [[7, 8],       
-     [9, 1],
-     [2, 3]]
+     [9, 1]]
 
-c=square_matrix_mult(A,B)
-print(c)
+
+
+def matrix_mult_recursive(a,b):
+    n=len(a)
+    c=[[0]*n for i in range(n)]
+
+    if n==1:
+        return a[0][0]*b[0][0]
+        
+    else:
+        mid=n//2
+        a11=[row[:mid] for row in a[:mid]]
+        a12=[row[mid:] for row in a[:mid]]
+        a21=[row[:mid] for row in a[mid:]]
+        a22=[row[mid:] for row in a[mid:]]
+        
+        b11=[row[:mid] for row in b[:mid]]
+        b12=[row[mid:] for row in b[:mid]]
+        b21=[row[:mid] for row in b[mid:]]
+        b22=[row[mid:] for row in b[mid:]]
+
+        c[0][0]=matrix_mult_recursive(a11,b11)+matrix_mult_recursive(a12,b21)
+        c[0][1]=matrix_mult_recursive(a11,b12)+matrix_mult_recursive(a12,b22)
+        c[1][0]=matrix_mult_recursive(a21,b11)+matrix_mult_recursive(a22,b21)
+        c[1][1]=matrix_mult_recursive(a21,b12)+matrix_mult_recursive(a22,b22)
+    return c
+
+print(matrix_mult_recursive(A,B))
