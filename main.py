@@ -380,3 +380,55 @@ def matrix_mult_recursive(a,b):
     return c
 
 print(matrix_mult_recursive(A,B))
+
+
+
+def matrix_mult(a,b):
+    n=len(a)
+    c=[[0]*n for _ in range(n)]
+
+    if n==1:
+        c[0][0]= [a[0][0]*b[0][0]]
+        return c
+    else:
+        mid=n//2
+
+        a11=[row[:mid] for row in a[:mid]]
+        a12=[row[mid:] for row in a[:mid]]
+        a21=[row[:mid] for row in a[mid:]]
+        a22=[row[mid:] for row in a[mid:]]
+
+        b11=[row[:mid] for row in b[:mid]]
+        b12=[row[mid:] for row in b[:mid]]
+        b21=[row[:mid] for row in b[mid:]]
+        b22=[row[mid:] for row in b[mid:]]
+
+        p1,p2=matrix_mult(a11,b11),matrix_mult(a12,b21)
+        p3,p4=matrix_mult(a11,b12),matrix_mult(a12,b22)
+        p5,p6=matrix_mult(a21,b11),matrix_mult(a22,b21)
+        p7,p8=matrix_mult(a21,b12),matrix_mult(a22,b22)
+
+        
+
+        for i in range(mid):
+            for j in range(mid):
+                c[i][j]=p1[i][j]+p2[i][j]
+                c[i][j+mid]=p3[i][j]+p4[i][j]
+                c[i+mid][j]=p5[i][j]+p6[i][j]
+                c[i+mid][j+mid]=p7[i][j]+p8[i][j]
+        return c
+
+
+A = [[1, 2],   
+     [4, 5]]
+
+B = [[7, 8],       
+     [9, 1]]
+
+print(matrix_mult(A,B))
+
+
+
+
+
+
